@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="40" viewBox="0 0 232 40">
+  <rect x="0" y="4" width="44" height="32" rx="9" fill="#DC2626"/>
+  <path d="M18 13.5 L30 20 L18 26.5 Z" fill="#FFFFFF"/>
+  <text x="54" y="26" font-family="Plus Jakarta Sans, Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">Growth<tspan dx="5" fill="#F87171">Assistant</tspan></text>
+</svg>

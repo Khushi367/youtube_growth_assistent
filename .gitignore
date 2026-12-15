@@ -1,24 +1,21 @@
-# Virtual environments
-venv/
+# Local Python environment and caches
 .venv/
-
-# Python cache
+venv/
 __pycache__/
-*.py[cod]
+*.pyc
 
-# Environment variables and secrets
-.env
-.env.*
+# Local database (contains user accounts and history - never commit)
+*.db
+*.db-journal
 
-# Jupyter
-.ipynb_checkpoints/
+# Generated reports (keep the folder itself)
+reports/*
+!reports/.gitkeep
 
-# IDE files
+# Local-only files
+context.md
+*.pptx
+.streamlit/secrets.toml
 .vscode/
-
-# Logs
-*.log
-
-# OS files
 .DS_Store
 Thumbs.db

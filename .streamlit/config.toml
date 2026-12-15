@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------
+# Streamlit theme for the YouTube Growth Assistant
+# Clean light workspace + dark navy sidebar + YouTube-red accent.
+# (Streamlit reads this file when you run `streamlit run app.py`
+#  from this folder.)
+# ---------------------------------------------------------------
+
+[client]
+# Navigation is rendered by utils.render_sidebar() so we can show
+# friendly labels/icons and hide pages on the login screen.
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#DC2626"
+backgroundColor = "#F6F7FB"
+secondaryBackgroundColor = "#EEF0F6"
+textColor = "#0F172A"
+linkColor = "#DC2626"
+borderColor = "#E2E6EF"
+showWidgetBorder = true
+baseRadius = "0.7rem"
+buttonRadius = "0.6rem"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 700
+dataframeHeaderBackgroundColor = "#F1F3F8"
+chartCategoricalColors = ["#DC2626", "#2563EB", "#0D9488", "#F59E0B", "#7C3AED", "#64748B"]
+redColor = "#DC2626"
+greenColor = "#16A34A"
+yellowColor = "#D97706"
+blueColor = "#2563EB"
+
+[theme.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+textColor = "#CBD5E1"
+borderColor = "#1E293B"

@@ -20,7 +20,7 @@ tips, and downloadable reports.
 10. **Monthly channel growth dashboard** with KPI cards & charts
 11. **User history stored in SQLite** (`youtube_growth.db`, auto-created)
 12. **Download growth report** as CSV or PDF
-13. Clean, **animated gradient Streamlit UI**
+13. Clean, modern **light UI** — dark navy sidebar, YouTube-red accent, card layout, consistent charts
 
 ---
 
@@ -52,7 +52,7 @@ youtube_growth_assistant/
 │── train_model.py             # Trains & saves the ML growth model
 │── prediction.py              # Loads model, exposes predict_growth()
 │── recommendation.py          # NLP rule-based content suggestions
-│── utils.py                   # Shared UI helpers (CSS, KPI cards, auth guard)
+│── utils.py                   # Shared UI helpers (CSS, sidebar, page headers, KPI cards, auth guard)
 │── requirements.txt
 │── README.md
 │
@@ -71,7 +71,12 @@ youtube_growth_assistant/
 │   └── 5_Report.py
 │
 ├── assets/
-│   └── style.css              # Animated gradient UI styling
+│   ├── style.css              # Custom component styling (cards, badges, headers)
+│   ├── logo.svg               # Sidebar logo
+│   └── logo_icon.svg          # Collapsed-sidebar icon / favicon
+│
+├── .streamlit/
+│   └── config.toml            # Theme: colors, fonts, chart palette, sidebar
 │
 └── reports/                   # (created on demand when exporting PDF/CSV)
 ```
@@ -110,6 +115,9 @@ You should see a test accuracy and classification report printed in the terminal
 streamlit run app.py
 ```
 
+> Run this **from inside the project folder** — Streamlit only picks up the theme in
+> `.streamlit/config.toml` from the folder you launch it in.
+
 Then open the URL Streamlit prints (usually `http://localhost:8501`) in your browser.
 
 ### 5. First-time use
@@ -117,11 +125,11 @@ Then open the URL Streamlit prints (usually `http://localhost:8501`) in your bro
 1. Go to the **Register** tab and create an account.
 2. Log in.
 3. Use the sidebar to navigate:
-   - **1_Dashboard** — overview once you have history
-   - **2_Video_Analysis** — upload a performance CSV
-   - **3_AI_Prediction** — predict growth for a video (saves to your history)
-   - **4_Content_Ideas** — AI titles, descriptions, hashtags, upload time, thumbnail tips
-   - **5_Report** — download your history as CSV or PDF
+   - **Dashboard** — overview once you have history
+   - **Video Analysis** — upload a performance CSV
+   - **AI Prediction** — predict growth for a video (saves to your history)
+   - **Content Ideas** — AI titles, descriptions, hashtags, upload time, thumbnail tips
+   - **Report** — download your history as CSV or PDF
 
 ---
 
@@ -147,7 +155,7 @@ python train_model.py
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** Streamlit (multipage app, custom CSS for animated gradient UI)
+- **Frontend:** Streamlit (multipage app, theme in `.streamlit/config.toml`, custom CSS, Altair charts)
 - **ML:** scikit-learn (`RandomForestClassifier`, `TfidfVectorizer`, `ColumnTransformer`, `Pipeline`)
 - **Persistence:** SQLite (`sqlite3`), `joblib` for model serialization
 - **Reporting:** `reportlab` for PDF generation, native `pandas` CSV export

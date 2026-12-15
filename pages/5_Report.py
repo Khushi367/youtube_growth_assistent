@@ -13,32 +13,46 @@ import io
 from datetime import datetime
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from utils import require_login
+from utils import require_login, centered_link, page_header, section_title, empty_state, card, kpi
 from database import get_history
 
-st.set_page_config(page_title="Report | YouTube Growth Assistant", page_icon="📄", layout="wide")
+st.set_page_config(page_title="Report | YouTube Growth Assistant", page_icon=":material/description:", layout="wide")
 require_login()
 
-st.title("📄 Growth Report")
-st.caption("Export your prediction history as a CSV or a polished PDF report.")
+page_header(
+    "Growth Report",
+    "Export your prediction history as a CSV or a polished PDF report.",
+    icon_name="description",
+    eyebrow="Export",
+)
 
 history = get_history(st.session_state.user_id)
 
 if history.empty:
-    st.warning("No history yet. Run a few predictions on the **3_AI_Prediction** page first.")
+    empty_state(
+        "No history yet",
+        "Run a few predictions on the <b>AI Prediction</b> page first, then come back to export them.",
+        icon_name="description",
+    )
+    centered_link("pages/3_AI_Prediction.py", "Make a prediction", ":material/neurology:")
     st.stop()
 
-st.markdown("### Preview")
-st.dataframe(history, use_container_width=True)
+k1, k2, k3, k4 = st.columns(4)
+kpi(k1, "Videos Analyzed", f"{len(history):,}", ":material/video_library:")
+kpi(k2, "Total Views", f"{int(history['views'].sum()):,}", ":material/visibility:")
+kpi(k3, "Avg CTR", f"{round(history['ctr_percent'].mean(), 2)}%", ":material/ads_click:")
+kpi(k4, "Subscribers Gained", f"{int(history['subscribers_gained'].sum()):,}", ":material/person_add:")
 
-st.markdown("---")
+section_title("Download", "Each click generates a fresh, timestamped file.")
 col1, col2 = st.columns(2)
 
 # ---------------------------------------------------------------------------
 # CSV export
 # ---------------------------------------------------------------------------
-with col1:
-    st.markdown("#### ⬇️ CSV Export")
+with col1, card("csv_export"):
+    st.markdown('<div class="card-title">CSV Export</div>'
+                '<div class="card-sub">Raw data for Excel, Google Sheets or your own analysis.</div>',
+                unsafe_allow_html=True)
     csv_buffer = io.StringIO()
     history.to_csv(csv_buffer, index=False)
     st.download_button(
@@ -46,14 +60,17 @@ with col1:
         data=csv_buffer.getvalue(),
         file_name=f"youtube_growth_report_{datetime.now().strftime('%Y%m%d_%H%M')}.csv",
         mime="text/csv",
-        use_container_width=True,
+        icon=":material/table_view:",
+        width="stretch",
     )
 
 # ---------------------------------------------------------------------------
 # PDF export (reportlab)
 # ---------------------------------------------------------------------------
-with col2:
-    st.markdown("#### ⬇️ PDF Export")
+with col2, card("pdf_export"):
+    st.markdown('<div class="card-title">PDF Export</div>'
+                '<div class="card-sub">A formatted report with summary KPIs and your video history.</div>',
+                unsafe_allow_html=True)
 
     def build_pdf(df: pd.DataFrame, username: str) -> bytes:
         from reportlab.lib.pagesizes import landscape, A4
@@ -70,7 +87,7 @@ with col2:
             leftMargin=1.5 * cm, rightMargin=1.5 * cm, topMargin=1.5 * cm, bottomMargin=1.5 * cm,
         )
         styles = getSampleStyleSheet()
-        title_style = ParagraphStyle("TitleStyle", parent=styles["Title"], textColor=colors.HexColor("#ff2d55"))
+        title_style = ParagraphStyle("TitleStyle", parent=styles["Title"], textColor=colors.HexColor("#DC2626"))
         elements = []
 
         elements.append(Paragraph("YouTube Growth Assistant - Growth Report", title_style))
@@ -89,7 +106,7 @@ with col2:
         ]
         summary_table = Table(summary_data, colWidths=[6 * cm, 6 * cm])
         summary_table.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#1e1b4b")),
+            ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#0F172A")),
             ("TEXTCOLOR", (0, 0), (0, -1), colors.white),
             ("TEXTCOLOR", (1, 0), (1, -1), colors.black),
             ("FONTSIZE", (0, 0), (-1, -1), 10),
@@ -112,7 +129,7 @@ with col2:
 
         history_table = Table(table_data, repeatRows=1, colWidths=[7*cm, 3*cm, 2.2*cm, 2.2*cm, 2.4*cm, 2*cm, 2.5*cm, 2.8*cm])
         history_table.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#ff2d55")),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#DC2626")),
             ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
             ("FONTSIZE", (0, 0), (-1, -1), 8),
             ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
@@ -134,13 +151,19 @@ with col2:
             data=pdf_bytes,
             file_name=f"youtube_growth_report_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf",
             mime="application/pdf",
-            use_container_width=True,
+            type="primary",
+            icon=":material/picture_as_pdf:",
+            width="stretch",
         )
     except Exception as e:
         st.error(f"Could not generate PDF: {e}")
 
-st.markdown("---")
-st.caption(
-    "The PDF report is also saved to the `reports/` folder path convention used by this project "
-    "(`reports/youtube_growth_report.pdf`) — each click above generates a fresh, timestamped file for download."
+section_title("Preview", "Everything that will be included in your export.")
+st.dataframe(
+    history,
+    width="stretch",
+    hide_index=True,
+    column_config={
+        "confidence": st.column_config.ProgressColumn("confidence", format="%.1f%%", min_value=0, max_value=100),
+    },
 )
